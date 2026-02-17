@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Manju Travels – Premium Ticket Booking | ₹99 Offer</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf8f5;
+            color: #1e2a2f;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* premium luxury accents */
+        .gold-border {
+            border-bottom: 3px solid #c9a23d;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            letter-spacing: 0.3px;
+            background: white;
+            color: #1e2a2f;
+        }
+
+        .btn-primary {
+            background: #1e3a4a;  /* deep teal / navy for premium */
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,40,50,0.2);
+        }
+
+        .btn-primary i {
+            color: #c9a23d;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e3a4a;
+            border: 1.5px solid #c9a23d;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 8px 18px rgba(37,211,102,0.25);
+        }
+
+        .btn-wa i {
+            color: white;
+            margin-right: 0.5rem;
+        }
+
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+
+        .badge {
+            background: #c9a23d;
+            color: #1e2a2f;
+            font-weight: 700;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .ribbon {
+            background: #c9a23d;
+            color: #1e2a2f;
+            padding: 0.6rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transform: rotate(-2deg);
+            display: inline-block;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(95deg, rgba(10,20,25,0.85) 0%, rgba(10,20,25,0.7) 100%), url('https://images.pexels.com/photos/2253643/pexels-photo-2253643.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #f5d371;
+            display: block;
+            font-size: 1.8rem;
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(6px);
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            margin: 1.5rem 0 2rem;
+            border: 1px solid rgba(201,162,61,0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        /* section titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: #1e3a4a;
+        }
+
+        .section-title p {
+            color: #5b6f7a;
+            font-size: 1.1rem;
+        }
+
+        /* why choose us icons */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 1.5rem 0.8rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            transition: 0.2s;
+            border: 1px solid #f0ebe4;
+        }
+
+        .feature-item i {
+            font-size: 2.2rem;
+            color: #c9a23d;
+            margin-bottom: 0.7rem;
+        }
+
+        .feature-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: #4a5f6b;
+        }
+
+        /* services blocks */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+            border: 1px solid #e6ddd2;
+            transition: 0.15s;
+            text-align: left;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: #c9a23d;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: #3b4f5a;
+            margin: 0.5rem 0 1.2rem;
+        }
+
+        .service-card .btn-small {
+            background: #f0f3f5;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: #1e3a4a;
+            display: inline-block;
+            border: 1px solid #d3c7b8;
+        }
+
+        .service-card .btn-small i {
+            color: #c9a23d;
+            margin-left: 0.3rem;
+        }
+
+        /* offer highlight */
+        .offer-section {
+            background: linear-gradient(145deg, #1e3a4a 0%, #17313f 100%);
+            color: white;
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 20px 30px rgba(0,30,40,0.2);
+        }
+
+        .offer-section h2 {
+            font-size: 2.2rem;
+        }
+
+        .offer-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #f5d371;
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+
+        .offer-urgent {
+            background: #b03e3e;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transform: rotate(-1deg);
+        }
+
+        /* steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .step-item {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            border: 1px solid #e0d6ca;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+        }
+
+        .step-num {
+            background: #c9a23d;
+            color: #1e2a2f;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* trust stats */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.8rem;
+            margin: 2.5rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.2rem 0.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #e5d9cd;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e3a4a;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .testi {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #e6ddd2;
+        }
+
+        .testi i {
+            color: #c9a23d;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .testi h4 {
+            margin-top: 0.8rem;
+            color: #1e3a4a;
+        }
+
+        /* final CTA */
+        .final-cta {
+            background: #f1ebe3;
+            border-radius: 50px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        /* contact & footer */
+        .contact-row {
+            background: #1e2f38;
+            color: white;
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-info i {
+            color: #c9a23d;
+            width: 2rem;
+        }
+
+        .footer {
+            background: #111e24;
+            color: #cfdde5;
+            padding: 2rem 0;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer a {
+            color: #ebe1d1;
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* sticky whatsapp */
+        .sticky-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            background: #25D366;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            z-index: 999;
+            border: 3px solid white;
+            transition: 0.15s;
+        }
+
+        .sticky-wa:hover {
+            transform: scale(1.08);
+        }
+
+        /* utility */
+        .mt-2 { margin-top: 1.5rem; }
+        .text-center { text-align: center; }
+        .inline-flex { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+        /* mobile first is default, small touch for slightly larger */
+        @media (min-width: 600px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- STICKY WHATSAPP BUTTON -->
+    <a href="https://wa.me/917995953555?text=Hello%20Manju%20Travels%2C%20mujhe%20booking%20karni%20hai." class="sticky-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container" style="padding: 1rem 0;">
+            <div class="badge" style="background: #c9a23d; color:#1e2a2f; margin-bottom: 1rem;">🇮🇳 India ki premium travel service</div>
+            <h1>
+                सफर हो शाही<br>
+                <span>बजट में आसान</span>
+            </h1>
+            <div class="hero-sub">
+                <i class="fas fa-train" style="margin-right: 8px;"></i> ट्रेन टिकट सिर्फ ₹99 से (सीमित समय)
+            </div>
+            <div class="hero-buttons">
+                <a href="https://wa.me/917995953555?text=Hello%20Manju%20Travels%2C%20mujhe%20booking%20karni%20hai." class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Book Now on WhatsApp</a>
+                <a href="mailto:manjutravelss99@gmail.com?subject=Booking%20Enquiry&body=Hello%20Manju%20Travels%2C%20I%20need%20ticket%20booking%20assistance." class="btn btn-secondary"><i class="far fa-envelope"></i> Send Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. WHY CHOOSE US (icons) -->
+    <div class="container">
+        <div class="section-title">
+            <h2 class="gold-border">क्यों चुनें Manju Travels?</h2>
+            <p>Premium experience, affordable pricing</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item"><i class="fas fa-bolt"></i><h4>Instant booking</h4><p>2 मिनट में confirm</p></div>
+            <div class="feature-item"><i class="fas fa-tag"></i><h4>Best price</h4><p>गारंटीड सस्ता</p></div>
+            <div class="feature-item"><i class="fas fa-shield-alt"></i><h4>Trusted service</h4><p>10k+ happy customers</p></div>
+            <div class="feature-item"><i class="fas fa-clock"></i><h4>24x7 support</h4><p>कभी भी मदद</p></div>
+            <div class="feature-item"><i class="fas fa-lock"></i><h4>Secure payment</h4><p>100% safe</p></div>
+        </div>
+    </div>
+
+    <!-- 3. OUR SERVICES -->
+    <div class="container">
+        <div class="section-title">
+            <h2 class="gold-border">हमारी सेवाएँ</h2>
+            <p>एक क्लिक पर सब कुछ</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon"><i class="fas fa-train"></i></div><h3>Train booking</h3><p>Instant confirm, IRCTC authorise. ₹99 से शुरू.</p><a href="https://wa.me/917995953555?text=Train%20booking%20chahiye" class="btn-small" target="_blank">Book now <i class="fab fa-whatsapp"></i></a></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-plane"></i></div><h3>Flight booking</h3><p>Domestic & international, best deals.</p><a href="https://wa.me/917995953555?text=Flight%20booking%20chahiye" class="btn-small" target="_blank">Book now <i class="fab fa-whatsapp"></i></a></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-bus"></i></div><h3>Bus booking</h3><p>Volvo, AC, sleeper — all operators.</p><a href="https://wa.me/917995953555?text=Bus%20booking%20chahiye" class="btn-small" target="_blank">Book now <i class="fab fa-whatsapp"></i></a></div>
+            <div class="service-card"><div class="service-icon"><i class="fas fa-umbrella-beach"></i></div><h3>Holiday tours</h3><p>Manali, Goa, Kerala — custom packages.</p><a href="https://wa.me/917995953555?text=Tour%20package%20chahiye" class="btn-small" target="_blank">Enquire <i class="fab fa-whatsapp"></i></a></div>
+        </div>
+    </div>
+
+    <!-- 4. SPECIAL OFFER (₹99 train + urgency) -->
+    <div class="container">
+        <div class="offer-section">
+            <span class="ribbon" style="background: #f5d371; color: #1e2a2f;">Limited time सीजनल ऑफर</span>
+            <h2>ट्रेन टिकट</h2>
+            <div class="offer-price">₹99</div>
+            <p style="font-size: 1.3rem;">सिर्फ मेंबर्स के लिए</p>
+            <div class="offer-urgent"><i class="fas fa-hourglass-half"></i> जल्दी करो! 2 दिन बाकी</div>
+            <div style="margin: 2rem 0 1rem;">
+                <a href="https://wa.me/917995953555?text=₹99%20train%20ticket%20offer%20book%20karna%20hai" class="btn btn-wa btn-block" style="max-width: 300px; margin: 0 auto;" target="_blank"><i class="fab fa-whatsapp"></i> Claim offer on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. HOW IT WORKS (3 steps) -->
+    <div class="container">
+        <div class="section-title">
+            <h2 class="gold-border">बस 3 आसान कदम</h2>
+        </div>
+        <div class="steps">
+            <div class="step-item"><span class="step-num">1</span> <span style="font-weight:600;">WhatsApp पर travel details भेजें</span></div>
+            <div class="step-item"><span class="step-num">2</span> <span style="font-weight:600;">झटपट best price पाएं</span></div>
+            <div class="step-item"><span class="step-num">3</span> <span style="font-weight:600;">Confirm करें & बिना तनाव यात्रा करें</span></div>
+        </div>
+    </div>
+
+    <!-- 6. CUSTOMER TRUST SECTION (stats) -->
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card"><div class="stat-number">15k+</div><span>Happy customers</span></div>
+            <div class="stat-card"><div class="stat-number">⏱️ 2 min</div><span>fast response</span></div>
+            <div class="stat-card"><div class="stat-number">82%</div><span>repeat clients</span></div>
+        </div>
+    </div>
+
+    <!-- 7. TESTIMONIALS (3 realistic) -->
+    <div class="container">
+        <div class="section-title">
+            <h2 class="gold-border">हमारे ग्राहक कहते हैं</h2>
+        </div>
+        <div class="testimonials">
+            <div class="testi"><i class="fas fa-quote-left"></i> <p>“Train ticket ₹99 में मिल गया, family trip perfect rahi. Manju Travels trusted hai.”</p><h4>— Rajesh Sharma, Delhi</h4></div>
+            <div class="testi"><i class="fas fa-quote-left"></i> <p>“Business trip ke liye flight urgent chahiye thi. 10 min mein confirm. Great service!”</p><h4>— Priya Mehta, Mumbai</h4></div>
+            <div class="testi"><i class="fas fa-quote-left"></i> <p>“Manali package liya tha. sab kuch smooth, hotel aur cab best tha. Thank you team.”</p><h4>— Vikas Yadav, Lucknow</h4></div>
+        </div>
+    </div>
+
+    <!-- 8. STRONG FINAL CTA (2 minutes booking) -->
+    <div class="container">
+        <div class="final-cta">
+            <h2 style="font-size: 2.2rem;">अपना टिकट बुक करें <br> सिर्फ 2 मिनट में</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin: 2rem 0;">
+                <a href="https://wa.me/917995953555?text=Hello%20Manju%20Travels%2C%20mujhe%20booking%20karni%20hai." class="btn btn-wa" style="padding: 1rem 2.2rem;" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                <a href="mailto:manjutravelss99@gmail.com?subject=Instant%20Booking&body=Please%20book%20my%20ticket" class="btn btn-secondary" style="background: white;"><i class="far fa-envelope"></i> Send Email</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. CONTACT SECTION (clickable) -->
+    <div class="container">
+        <div class="contact-row">
+            <div class="section-title" style="color:white;"><h2 style="color:#f5d371;">Contact / WhatsApp</h2></div>
+            <div class="contact-info">
+                <div><i class="fas fa-phone-alt"></i> <a href="tel:+917995953555" style="color:white;">7995953555</a></div>
+                <div><i class="far fa-
